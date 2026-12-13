@@ -1,0 +1,5 @@
+.welcome-copy h1{font-size:clamp(40px,3.9vw,50px)}
+.crest-card{aspect-ratio:.94;border-radius:22px}
+.crest-card img{width:91%;height:91%}
+@media(min-width:601px){.tag-status{left:-58px}}
+@media(max-width:600px){.welcome-nav>.top-link{font-size:0}.welcome-nav>.top-link svg{width:16px;height:16px}.welcome-nav-cta{padding:0 8px;font-size:8px;white-space:nowrap}.tag-status{left:-16px}}

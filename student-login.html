@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153c31">
+  <meta name="description" content="Sign in to the Ebonyi State University student course registration portal.">
+  <title>Student Sign In | EBSU</title>
+  <link rel="icon" type="image/png" href="./ebsu-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./welcome.css">
+  <link rel="stylesheet" href="./welcome-refinements.css">
+  <script src="./app.js?v=shared-registrations-2" defer></script>
+</head>
+<body data-page="student-login">
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark"><img src="./ebsu-logo.png" alt=""></span><span><strong>EBSU</strong><small>EBONYI STATE UNIVERSITY</small></span></a>
+    <a class="top-link" href="./admin.html">Registrar access <i data-lucide="arrow-up-right"></i></a>
+  </header>
+  <main class="login-layout">
+    <section class="login-story">
+      <span class="eyebrow"><i></i> STUDENT SERVICES / 2026–2027</span>
+      <h1>Choose your<br><span>next semester.</span></h1>
+      <p class="story-copy">A single place to review course offerings, build your semester load and follow each request through academic approval.</p>
+      <div class="story-steps">
+        <div><span>01</span><p><strong>Review eligible courses</strong><small>See programme, level and prerequisite details.</small></p></div>
+        <div><span>02</span><p><strong>Build your course load</strong><small>Track credits and seat availability as you select.</small></p></div>
+        <div><span>03</span><p><strong>Follow approval</strong><small>Get a clear status and feedback from the registrar.</small></p></div>
+      </div>
+      <div class="capacity-note"><i data-lucide="users-round"></i><span><strong>Designed for institutional scale</strong><small>100,000-student planning target · demonstration data only</small></span></div>
+    </section>
+    <section class="login-panel">
+      <form class="login-card" id="studentLoginForm">
+        <span class="section-label">EBSU STUDENT PORTAL</span>
+        <h2>Sign in to continue</h2>
+        <p class="muted">Use your student credentials to open course registration.</p>
+        <label class="field"><span>Student ID</span><input id="studentId" name="studentId" placeholder="EBSU/2022/0418" autocomplete="username" required></label>
+        <label class="field"><span>Password</span><input id="studentPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></label>
+        <div class="form-message" id="studentLoginMessage" aria-live="polite"></div>
+        <button class="button button-primary button-wide" type="submit">Open registration <i data-lucide="arrow-right"></i></button>
+        <div class="demo-access"><span class="section-label">DEMO STUDENT</span><strong>EBSU/2022/0418</strong><strong>Student@123</strong></div>
+        <a class="login-home-link" href="./index.html"><i data-lucide="arrow-left"></i> Back to welcome</a>
+      </form>
+    </section>
+  </main>
+  <footer class="page-footer"><span><i></i> EBSU academic services</span><span>Course registration <b>/</b> Student portal</span></footer>
+</body>
+</html>

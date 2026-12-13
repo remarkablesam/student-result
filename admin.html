@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153c31">
+  <meta name="description" content="EBSU course registration administration and approval queue.">
+  <title>Registrar Console | EBSU</title>
+  <link rel="icon" type="image/png" href="./ebsu-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./welcome.css">
+  <script src="./app.js?v=shared-registrations-2" defer></script>
+</head>
+<body data-page="admin">
+  <header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark"><img src="./ebsu-logo.png" alt=""></span><span><strong>EBSU</strong><small>REGISTRAR CONSOLE</small></span></a><a class="top-link" href="../index.html"><i data-lucide="arrow-left"></i> Results management</a></header>
+  <main class="workspace admin-workspace">
+    <section class="admin-login panel" id="adminLogin"><span class="section-label">AUTHORIZED STAFF ACCESS</span><h1>Registration administration</h1><p class="muted">Sign in to review student course requests.</p><form id="adminLoginForm"><label class="field"><span>Registrar email</span><input id="adminEmail" type="email" value="registrar@ebsu.edu.ng" autocomplete="username" required></label><label class="field"><span>Password</span><input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password" required></label><div id="adminLoginMessage" class="form-message" aria-live="polite"></div><button class="button button-primary button-wide" type="submit">Open registrar console <i data-lucide="arrow-right"></i></button></form><div class="demo-access"><span class="section-label">DEMO REGISTRAR</span><strong>registrar@ebsu.edu.ng</strong><strong>Registrar@123</strong></div></section>
+    <section id="adminConsole" class="hidden">
+      <div class="page-heading"><div><span class="eyebrow"><i></i> EBSU / REGISTRAR OPERATIONS</span><h1>Course registration review</h1><p class="muted">Search, audit and decide student course-registration requests.</p></div><div class="header-tools"><span class="capacity-pill"><i data-lucide="users-round"></i> Capacity target: 100,000 students</span><button class="button button-quiet button-small" id="adminSignOut" type="button">Sign out <i data-lucide="log-out"></i></button></div></div>
+      <div class="stats-strip admin-stats"><article class="stat-card"><span>Pending review</span><strong id="pendingCount">0</strong><small>awaiting decision</small></article><article class="stat-card"><span>Approved</span><strong id="approvedCount">0</strong><small>current session</small></article><article class="stat-card"><span>Returned</span><strong id="returnedCount">0</strong><small>student action required</small></article><article class="stat-card"><span>Course offerings</span><strong id="adminCourseCount">20</strong><small>in the demo catalogue</small></article></div>
+      <div id="adminServiceNotice" class="notice hidden" role="status" aria-live="polite"></div>
+      <section class="panel queue-panel"><div class="panel-heading queue-toolbar"><div><span class="section-label">REGISTRATION QUEUE</span><h2>Student submissions and drafts</h2><p class="muted">Course selections sync to this shared portal. Students must submit a request before it can be approved.</p></div><div class="queue-filters"><label class="catalog-search"><i data-lucide="search"></i><input id="requestSearch" type="search" placeholder="Search student or ID"></label><select id="statusFilter" aria-label="Filter request status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="returned">Returned</option><option value="draft">Draft</option></select><select id="yearFilter" aria-label="Filter academic session"></select></div></div><div id="adminRequestList" class="request-list"></div><div class="panel-foot"><span id="queueCount">0 requests</span><span>Approval decisions are recorded in the request audit history.</span></div></section>
+    </section>
+  </main>
+  <dialog class="review-dialog" id="reviewDialog"><form id="reviewForm"><span class="section-label">RETURN FOR CORRECTION</span><h2>Send feedback to student</h2><p id="reviewStudent" class="muted"></p><label class="field"><span>Required correction</span><textarea id="reviewFeedback" rows="4" placeholder="Explain what the student needs to update" required></textarea></label><div class="dialog-actions"><button class="button button-quiet" id="cancelReview" type="button">Cancel</button><button class="button button-danger" type="submit">Return registration</button></div></form></dialog>
+</body>
+</html>

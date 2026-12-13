@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153c31">
+  <meta name="description" content="Select courses and track EBSU course registration approval.">
+  <title>My Registration | EBSU</title>
+  <link rel="icon" type="image/png" href="./ebsu-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./welcome.css">
+  <script src="./app.js?v=shared-registrations-2" defer></script>
+</head>
+<body data-page="student">
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark"><img src="./ebsu-logo.png" alt=""></span><span><strong>EBSU</strong><small>EBONYI STATE UNIVERSITY</small></span></a>
+    <div class="header-tools"><a class="top-link" href="../student-portal.html">My results <i data-lucide="arrow-up-right"></i></a><span class="signed-user" id="signedStudent"></span><button class="button button-quiet button-small" id="studentSignOut" type="button">Sign out <i data-lucide="log-out"></i></button></div>
+  </header>
+  <main class="workspace">
+    <section class="page-heading">
+      <div><span class="eyebrow"><i></i> STUDENT PORTAL / COURSE ENROLMENT</span><h1>Course registration</h1><p class="muted" id="studentGreeting">Review courses and submit your semester registration.</p></div>
+      <div class="session-controls"><label><span>Academic session</span><select id="sessionSelect" aria-label="Academic session"></select></label><label><span>Semester</span><select id="semesterSelect" aria-label="Semester"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label></div>
+    </section>
+    <section class="stats-strip" aria-label="Registration summary">
+      <article class="stat-card"><span>Course offerings</span><strong id="offeringCount">20</strong><small>across EBSU programmes</small></article>
+      <article class="stat-card"><span>Selected courses</span><strong id="selectedCount">0</strong><small>for this semester</small></article>
+      <article class="stat-card"><span>Credit load</span><strong id="creditCount">0 <small>/ 24</small></strong><small>maximum for this demo</small></article>
+      <article class="stat-card"><span>Request status</span><strong class="status-text" id="requestStatus">Draft</strong><small id="statusSubtext">Not submitted</small></article>
+    </section>
+    <div class="notice hidden" id="requestNotice" aria-live="polite"></div>
+    <div class="registration-layout">
+      <section class="panel course-panel">
+        <div class="panel-heading"><div><span class="section-label">COURSE CATALOGUE</span><h2>Select courses</h2><p class="muted" id="eligibilitySummary"></p></div><span class="offering-chip"><i data-lucide="database"></i> 20 offerings</span></div>
+        <div class="catalog-toolbar"><label class="catalog-search"><i data-lucide="search"></i><input id="courseSearch" type="search" placeholder="Search code, course, or department" autocomplete="off"></label><label class="scope-select"><span>SHOW</span><select id="courseScope"><option value="eligible">Eligible for my programme</option><option value="all">All 20 offerings</option></select></label></div>
+        <div class="table-wrap"><table class="course-table"><thead><tr><th>SELECT</th><th>COURSE</th><th>PROGRAMME</th><th>LEVEL</th><th>CREDITS</th><th>SEATS</th><th>STATUS</th></tr></thead><tbody id="courseRows"></tbody></table></div>
+        <div class="panel-foot"><span id="courseResultCount">Showing 0 courses</span><span>Seat and offering data are demonstration values.</span></div>
+      </section>
+      <aside class="panel summary-panel">
+        <div class="panel-heading"><div><span class="section-label">REGISTRATION BUILDER</span><h2>Selected courses</h2><p class="muted" id="builderPeriod"></p></div></div>
+        <div id="selectionList" class="selection-list"><p class="empty-state">Choose eligible courses to begin.</p></div>
+        <div class="credit-meter"><div><span>Credit load</span><strong id="creditMeterText">0 / 24</strong></div><div class="meter-track"><span id="creditMeterFill"></span></div></div>
+        <div class="summary-actions"><button class="button button-quiet button-wide" id="saveDraft" type="button"><i data-lucide="save"></i> Save draft</button><button class="button button-primary button-wide" id="submitRegistration" type="button"><i data-lucide="send"></i> Submit for approval</button></div>
+        <p class="summary-footnote">Your registration is provisional until reviewed and approved by an authorized EBSU officer.</p>
+      </aside>
+    </div>
+    <section class="panel process-panel"><div class="process-step"><span>01</span><strong>Choose offerings</strong><small>Eligibility is based on your programme and level.</small></div><div class="process-step"><span>02</span><strong>Submit request</strong><small>Check course selection and credit total first.</small></div><div class="process-step"><span>03</span><strong>Await review</strong><small>Returned requests include correction feedback.</small></div><div class="process-step"><span>04</span><strong>Registration confirmed</strong><small>Approved courses are locked for this session.</small></div></section>
+  </main>
+  <footer class="page-footer"><span><i></i> EBSU academic services</span><span>Course registration <b>/</b> 2026–2027</span></footer>
+</body>
+</html>
