@@ -14,6 +14,17 @@ Open `http://localhost:8765/ebsu-registration-portal/` for the welcome page, `ht
 
 For a local demonstration between devices on the same network, open the portal using the server computer's local IP address and allow Python through the local firewall if prompted.
 
+## Host the frontend on GitHub Pages
+
+GitHub Pages only hosts static files; it cannot run this Python API or share its SQLite database. To share submissions between students and the registrar, deploy `server.py` separately to a Python web host with persistent storage, then:
+
+1. Set `PORT` to the port provided by the host. The server binds to `0.0.0.0` and uses `8765` when `PORT` is not set.
+2. Set `EBSU_REGISTRATION_DB` to a database file on the host's persistent disk.
+3. Set `EBSU_ALLOWED_ORIGINS` to the exact GitHub Pages origin, without a path. For example: `https://cyb3rfox.github.io`. Use comma-separated origins if needed.
+4. Edit `portal-config.js` in the Pages deployment and set `window.EBSU_REGISTRATIONS_API_URL` to the API endpoint on that Python host, including `/ebsu-registration-portal/api/registrations`.
+
+The same API URL and allowed origin must be used by both the student page and registrar page. CORS is restricted to the configured origins. This demo's login is client-side and is not suitable for public or real student records; use server-side authentication and authorization before any institutional deployment.
+
 ## Demonstration accounts
 
 - Student: `EBSU/2022/0418` / `Student@123`

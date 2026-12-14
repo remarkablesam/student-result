@@ -1,0 +1,1 @@
+window.EBSU_REGISTRATIONS_API_URL = '';

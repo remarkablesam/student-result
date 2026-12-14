@@ -13,7 +13,15 @@ DATABASE_PATH = Path(
 )
 API_PREFIX = f"/{PORTAL_DIR.name}/api/registrations"
 MAX_REQUEST_BYTES = 1_000_000
-PORT = 8765
+PORT = int(os.environ.get("PORT", "8765"))
+
+
+def allowed_origins():
+    return {
+        origin.strip()
+        for origin in os.environ.get("EBSU_ALLOWED_ORIGINS", "").split(",")
+        if origin.strip()
+    }
 
 
 def initialize_database():
@@ -31,6 +39,12 @@ class PortalHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
+        origin = self.headers.get("Origin")
+        if origin in allowed_origins():
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Methods", "GET, PUT, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Vary", "Origin")
         super().end_headers()
 
     def do_GET(self):
@@ -38,6 +52,19 @@ class PortalHandler(SimpleHTTPRequestHandler):
             self.send_registrations()
             return
         super().do_GET()
+
+    def do_OPTIONS(self):
+        path = urlsplit(self.path).path
+        if path != API_PREFIX and self.registration_id_from_path() is None:
+            self.send_error(404, "Unknown API endpoint")
+            return
+        origin = self.headers.get("Origin")
+        if origin and origin not in allowed_origins():
+            self.send_error(403, "Origin is not allowed")
+            return
+        self.send_response(204)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def do_PUT(self):
         registration_id = self.registration_id_from_path()

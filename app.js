@@ -1,7 +1,7 @@
 const STORAGE_KEY='ebsu-course-registration-v3';
 const STUDENT_SESSION_KEY='ebsu-registration-student-v3';
 const ADMIN_SESSION_KEY='ebsu-registration-admin-v3';
-const REGISTRATIONS_API='./api/registrations';
+const REGISTRATIONS_API=window.EBSU_REGISTRATIONS_API_URL||'./api/registrations';
 const CURRENT_SESSION='2026/2027';
 const SEMESTERS=['1','2'];
 const CREDIT_LIMIT=24;
